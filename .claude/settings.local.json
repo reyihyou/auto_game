@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C \"d:/Work/AI/auto_game\" status)",
+      "Bash(\"C:\\\\Users\\\\truoe\\\\.claude\\\\plugins\\\\cache\\\\claude-plugins-official\\\\superpowers\\\\5.0.7\\\\skills\\\\brainstorming\\\\scripts\\\\start-server.sh\" --project-dir \"d:/Work/AI/auto_game\")",
+      "Bash(git -C \"d:/Work/AI/auto_game\" init)",
+      "Bash(git -C \"d:/Work/AI/auto_game\" add -A)",
+      "Bash(git -C \"d:/Work/AI/auto_game\" commit -m \"chore: initial commit with design docs\")"
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+<h2>主窗口布局方案</h2>
+<p class="subtitle">请选择你偏好的界面布局风格</p>
+
+<div class="cards">
+  <div class="card" data-choice="layout-a" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-body" style="padding:16px;max-width:420px;margin:0 auto">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <span style="font-size:13px;font-weight:700">梦幻西游助手</span>
+            <div style="display:flex;gap:6px">
+              <span style="background:#3a7bd5;color:#fff;padding:2px 8px;border-radius:4px;font-size:11px">运行中</span>
+              <span style="color:#888;font-size:11px">—</span>
+              <span style="color:#888;font-size:11px">✕</span>
+            </div>
+          </div>
+          <div style="background:#f0f0f0;border-radius:8px;padding:10px;margin-bottom:8px;font-size:11px">
+            <span style="color:#666">目标窗口：</span><span style="font-weight:600">梦幻西游</span>
+          </div>
+          <div style="background:#f9f9f9;border-radius:8px;padding:10px;margin-bottom:8px;border:1px solid #e0e0e0">
+            <div style="display:flex;align-items:center;margin-bottom:6px">
+              <span style="width:24px;height:24px;background:#3a7bd5;color:#fff;border-radius:4px;text-align:center;line-height:24px;font-size:11px;font-weight:700">1</span>
+              <span style="margin-left:8px;font-size:12px;font-weight:600">F5</span>
+              <span style="margin-left:auto;font-size:11px;color:#888">每 180 秒</span>
+              <span style="margin-left:8px;color:#ccc;cursor:pointer;font-size:12px">✕</span>
+            </div>
+            <div style="display:flex;align-items:center">
+              <span style="width:24px;height:24px;background:#3a7bd5;color:#fff;border-radius:4px;text-align:center;line-height:24px;font-size:11px;font-weight:700">2</span>
+              <span style="margin-left:8px;font-size:12px;font-weight:600">F6</span>
+              <span style="margin-left:auto;font-size:11px;color:#888">每 300 秒</span>
+              <span style="margin-left:8px;color:#ccc;cursor:pointer;font-size:12px">✕</span>
+            </div>
+          </div>
+          <button style="width:100%;padding:8px;background:#3a7bd5;color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer">+ 添加规则</button>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — 紧凑卡片式</h3>
+      <p>所有内容在一页：窗口信息 + 规则列表 + 添加按钮，简洁高效</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="layout-b" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup">
+        <div class="mockup-body" style="padding:16px;max-width:420px;margin:0 auto">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <span style="font-size:13px;font-weight:700">梦幻西游助手</span>
+            <span style="color:#888;font-size:11px">—</span>
+          </div>
+          <div style="display:flex;border-bottom:1px solid #e0e0e0;margin-bottom:12px">
+            <span style="padding:6px 12px;border-bottom:2px solid #3a7bd5;font-size:11px;font-weight:600;color:#3a7bd5">规则管理</span>
+            <span style="padding:6px 12px;font-size:11px;color:#888">运行日志</span>
+          </div>
+          <div style="background:#d4edda;border-radius:6px;padding:8px;margin-bottom:8px;font-size:10px;color:#155724">
+            ● 梦幻西游在前台 — 正在执行规则
+          </div>
+          <div style="background:#f9f9f9;border-radius:8px;padding:10px;margin-bottom:6px;border:1px solid #e0e0e0;display:flex;align-items:center">
+            <span style="font-size:12px;font-weight:600">F5</span>
+            <span style="margin-left:12px;font-size:11px;color:#888">间隔</span>
+            <span style="margin-left:6px;background:#fff;border:1px solid #ccc;border-radius:4px;padding:2px 8px;font-size:11px">180s</span>
+            <span style="margin-left:12px;color:#888;font-size:11px">倒计时 42s</span>
+            <span style="margin-left:auto;color:#ccc;font-size:12px">✕</span>
+          </div>
+          <div style="background:#f9f9f9;border-radius:8px;padding:10px;margin-bottom:8px;border:1px solid #e0e0e0;display:flex;align-items:center">
+            <span style="font-size:12px;font-weight:600">F6</span>
+            <span style="margin-left:12px;font-size:11px;color:#888">间隔</span>
+            <span style="margin-left:6px;background:#fff;border:1px solid #ccc;border-radius:4px;padding:2px 8px;font-size:11px">300s</span>
+            <span style="margin-left:12px;color:#888;font-size:11px">倒计时 158s</span>
+            <span style="margin-left:auto;color:#ccc;font-size:12px">✕</span>
+          </div>
+          <button style="width:100%;padding:8px;background:#3a7bd5;color:#fff;border:none;border-radius:6px;font-size:12px">+ 添加规则</button>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — 信息面板式</h3>
+      <p>带标签切换和实时倒计时显示，状态信息更丰富，日志可追踪</p>
+    </div>
+  </div>
+</div>
