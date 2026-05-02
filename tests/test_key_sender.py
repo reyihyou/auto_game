@@ -2,7 +2,7 @@ from unittest.mock import patch
 
 import pytest
 
-from src.key_sender import KeySender, VALID_KEYS
+from src.key_sender import KeySender, VALID_KEYS, is_admin
 
 
 def test_valid_keys_set():
@@ -43,6 +43,25 @@ def test_send_raises_on_invalid_key():
 
 def test_send_valid_key():
     ks = KeySender()
-    with patch("src.key_sender._send_input", return_value=2) as mock_si:
+    with patch("src.key_sender.is_admin", return_value=True), \
+         patch("src.key_sender._send_input", return_value=2) as mock_si, \
+         patch("src.key_sender._keybd_event"), \
+         patch("src.key_sender._send_message"):
         ks.send("F5")
         assert mock_si.call_count == 1
+
+
+def test_send_with_hwnd():
+    ks = KeySender()
+    with patch("src.key_sender.is_admin", return_value=True), \
+         patch("src.key_sender._send_input", return_value=2) as mock_si, \
+         patch("src.key_sender._keybd_event"), \
+         patch("src.key_sender._send_message") as mock_sm:
+        ks.send("F5", target_hwnd=12345)
+        assert mock_si.call_count == 1
+        assert mock_sm.call_count == 2  # WM_KEYDOWN + WM_KEYUP
+
+
+def test_is_admin():
+    result = is_admin()
+    assert isinstance(result, bool)

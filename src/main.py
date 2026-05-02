@@ -1,7 +1,15 @@
 from __future__ import annotations
 
+import logging
 import sys
 from pathlib import Path
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(name)s] %(message)s",
+    datefmt="%H:%M:%S",
+    stream=sys.stdout,
+)
 
 from src.config import Config, load_config, save_config
 from src.controller import AutomationController

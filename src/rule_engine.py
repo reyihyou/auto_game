@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import logging
 import time
 from src.config import Rule
+
+logger = logging.getLogger(__name__)
 
 
 class RuleTimer:
@@ -43,6 +46,7 @@ class RuleEngine:
         due: list[Rule] = []
         for rt in self._timers.values():
             if rt.try_fire():
+                logger.info("倒计时触发: 按键=%s, 间隔=%ds", rt.rule.key, rt.rule.interval)
                 due.append(rt.rule)
         return due
 

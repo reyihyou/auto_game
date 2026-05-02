@@ -37,6 +37,9 @@ class WindowMonitor:
         hwnd = win32gui.GetForegroundWindow()
         return win32gui.GetWindowText(hwnd)
 
+    def get_foreground_hwnd(self) -> int:
+        return win32gui.GetForegroundWindow()
+
     def _matches(self, title: str) -> bool:
         return bool(title) and self.target_window in title
 

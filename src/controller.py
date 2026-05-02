@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import queue
 import threading
 import time
@@ -10,6 +11,8 @@ from src.config import Config
 from src.rule_engine import RuleEngine
 from src.key_sender import KeySender
 from src.window_monitor import WindowMonitor, WindowState
+
+logger = logging.getLogger(__name__)
 
 
 class ControllerState(Enum):
@@ -59,15 +62,18 @@ class AutomationController:
         if is_foreground:
             if self.state == ControllerState.IDLE and not self._confirmed:
                 self.state = ControllerState.WAITING_CONF
+                logger.info("检测到目标窗口，等待用户确认")
                 self._notify_state()
                 if self._confirm_callback:
                     self._confirm_callback()
             elif self.state == ControllerState.PAUSED:
                 self.state = ControllerState.RUNNING
+                logger.info("目标窗口回到前台，恢复自动按键")
                 self._notify_state()
         else:
             if self.state == ControllerState.RUNNING:
                 self.state = ControllerState.PAUSED
+                logger.info("目标窗口失去焦点，暂停自动按键")
                 self._notify_state()
 
     def confirm(self) -> None:
@@ -75,6 +81,7 @@ class AutomationController:
             self._confirmed = True
             self._sync_rules()
             self.state = ControllerState.RUNNING
+            logger.info("用户确认，开始自动按键")
             self._notify_state()
 
     def reject(self) -> None:
@@ -91,10 +98,12 @@ class AutomationController:
             try:
                 self._process_queue()
                 if self.state == ControllerState.RUNNING:
+                    hwnd = self._monitor.get_foreground_hwnd() if self._monitor else 0
                     for rule in self._engine.get_due_rules():
-                        self._sender.send(rule.key)
+                        self._sender.send(rule.key, target_hwnd=hwnd)
             except Exception as e:
                 self._last_error = str(e)
+                logger.error("自动化循环异常: %s", e)
             time.sleep(0.2)
 
     def start(self) -> None:
