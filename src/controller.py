@@ -1,13 +1,14 @@
 from __future__ import annotations
 
+import queue
 import threading
 import time
 from collections.abc import Callable
 from enum import Enum, auto
 
 from src.config import Config
-from src.key_sender import KeySender
 from src.rule_engine import RuleEngine
+from src.key_sender import KeySender
 from src.window_monitor import WindowMonitor, WindowState
 
 
@@ -30,6 +31,7 @@ class AutomationController:
         self._sender = KeySender()
         self._state_callbacks: list[Callable[[ControllerState], None]] = []
         self._confirm_callback: Callable[[], None] | None = None
+        self._queue: queue.Queue[bool] = queue.Queue()
 
     def set_state_callback(self, cb: Callable[[ControllerState], None]) -> None:
         self._state_callbacks.append(cb)
@@ -42,7 +44,15 @@ class AutomationController:
             cb(self.state)
 
     def _on_window_state_change(self, is_foreground: bool) -> None:
-        self._handle(is_foreground)
+        self._queue.put(is_foreground)
+
+    def _process_queue(self) -> None:
+        try:
+            while True:
+                is_foreground = self._queue.get_nowait()
+                self._handle(is_foreground)
+        except queue.Empty:
+            pass
 
     def _handle(self, is_foreground: bool) -> None:
         if is_foreground:
@@ -77,6 +87,7 @@ class AutomationController:
 
     def _automation_loop(self) -> None:
         while self._running:
+            self._process_queue()
             if self.state == ControllerState.RUNNING:
                 for rule in self._engine.get_due_rules():
                     self._sender.send(rule.key)
