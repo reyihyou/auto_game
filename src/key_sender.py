@@ -1,19 +1,15 @@
 from __future__ import annotations
 
+import time
+
 from pynput.keyboard import Key, KeyCode, Controller
 
-VALID_KEYS: set[str] = set()
-
-for n in range(1, 13):
-    VALID_KEYS.add(f"f{n}")
-
-for n in range(10):
-    VALID_KEYS.add(str(n))
-
-for c in range(ord("a"), ord("z") + 1):
-    VALID_KEYS.add(chr(c))
-
-VALID_KEYS.add("space")
+VALID_KEYS: frozenset[str] = frozenset({
+    *(f"f{n}" for n in range(1, 13)),
+    *(str(n) for n in range(10)),
+    *(chr(c) for c in range(ord("a"), ord("z") + 1)),
+    "space",
+})
 
 
 class KeySender:
@@ -40,4 +36,5 @@ class KeySender:
             raise ValueError(f"不支持的按键: {key_name}")
         key = self.resolve_key_name(key_name)
         self._controller.press(key)
+        time.sleep(0.02)
         self._controller.release(key)

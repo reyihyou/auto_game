@@ -18,8 +18,9 @@ def test_valid_keys_set():
 
 
 def test_key_sender_init():
+    from pynput.keyboard import Controller
     ks = KeySender()
-    assert ks is not None
+    assert isinstance(ks._controller, Controller)
 
 
 def test_is_valid_key():
@@ -44,9 +45,10 @@ def test_send_raises_on_invalid_key():
 
 
 def test_send_presses_and_releases_valid_key():
+    from pynput.keyboard import Key
     ks = KeySender()
     with patch.object(ks._controller, "press") as mock_press, \
          patch.object(ks._controller, "release") as mock_release:
         ks.send("F5")
-        mock_press.assert_called_once()
-        mock_release.assert_called_once()
+        mock_press.assert_called_once_with(Key.f5)
+        mock_release.assert_called_once_with(Key.f5)
