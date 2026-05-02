@@ -1,0 +1,8 @@
+[project]
+name = "mhxy-auto-key"
+version = "1.0.0"
+description = "梦幻西游自动按键工具"
+requires-python = ">=3.11"
+
+[project.scripts]
+mhxy-auto-key = "src.main:main"
