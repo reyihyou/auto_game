@@ -3,7 +3,7 @@ from unittest.mock import patch
 import pytest
 from pynput.keyboard import Key, KeyCode
 
-from src.key_sender import KeySender, VALID_KEYS, _to_pynput_key
+from src.key_sender import KeySender, VALID_KEYS
 
 
 def test_valid_keys_set():
@@ -30,31 +30,11 @@ def test_is_valid_key():
 
 
 def test_resolve_key_name():
+    from pynput.keyboard import Key, KeyCode
     ks = KeySender()
-    assert ks.resolve_key_name("F5").startswith("f5")
-    assert ks.resolve_key_name("a") == "a"
-    assert ks.resolve_key_name("space") == "space"
-
-
-def test_to_pynput_key_space():
-    result = _to_pynput_key("space")
-    assert result == Key.space
-
-
-def test_to_pynput_key_function():
-    result = _to_pynput_key("f5")
-    assert result == Key.f5
-
-
-def test_to_pynput_key_char():
-    result = _to_pynput_key("a")
-    assert isinstance(result, KeyCode)
-    assert result.char == "a"
-
-
-def test_to_pynput_key_unknown():
-    result = _to_pynput_key("unknown")
-    assert result == "unknown"
+    assert ks.resolve_key_name("F5") == Key.f5
+    assert ks.resolve_key_name("a") == KeyCode.from_char("a")
+    assert ks.resolve_key_name("space") == Key.space
 
 
 def test_send_raises_on_invalid_key():
