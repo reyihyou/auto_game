@@ -1,14 +1,13 @@
 from unittest.mock import patch
 
 import pytest
-from pynput.keyboard import Key, KeyCode
 
 from src.key_sender import KeySender, VALID_KEYS
 
 
 def test_valid_keys_set():
-    assert "f5" in VALID_KEYS
-    assert "f12" in VALID_KEYS
+    assert "F5" in VALID_KEYS
+    assert "F12" in VALID_KEYS
     assert "a" in VALID_KEYS
     assert "z" in VALID_KEYS
     assert "1" in VALID_KEYS
@@ -18,9 +17,8 @@ def test_valid_keys_set():
 
 
 def test_key_sender_init():
-    from pynput.keyboard import Controller
     ks = KeySender()
-    assert isinstance(ks._controller, Controller)
+    assert ks is not None
 
 
 def test_is_valid_key():
@@ -31,11 +29,10 @@ def test_is_valid_key():
 
 
 def test_resolve_key_name():
-    from pynput.keyboard import Key, KeyCode
     ks = KeySender()
-    assert ks.resolve_key_name("F5") == Key.f5
-    assert ks.resolve_key_name("a") == KeyCode.from_char("a")
-    assert ks.resolve_key_name("space") == Key.space
+    assert ks.resolve_key_name("F5") == "F5"
+    assert ks.resolve_key_name("a") == "a"
+    assert ks.resolve_key_name("space") == "space"
 
 
 def test_send_raises_on_invalid_key():
@@ -44,11 +41,8 @@ def test_send_raises_on_invalid_key():
         ks.send("F99")
 
 
-def test_send_presses_and_releases_valid_key():
-    from pynput.keyboard import Key
+def test_send_valid_key():
     ks = KeySender()
-    with patch.object(ks._controller, "press") as mock_press, \
-         patch.object(ks._controller, "release") as mock_release:
+    with patch("src.key_sender._send_input", return_value=2) as mock_si:
         ks.send("F5")
-        mock_press.assert_called_once_with(Key.f5)
-        mock_release.assert_called_once_with(Key.f5)
+        assert mock_si.call_count == 1

@@ -32,6 +32,7 @@ class AutomationController:
         self._state_callbacks: list[Callable[[ControllerState], None]] = []
         self._confirm_callback: Callable[[], None] | None = None
         self._queue: queue.Queue[bool] = queue.Queue()
+        self._last_error: str = ""
 
     def set_state_callback(self, cb: Callable[[ControllerState], None]) -> None:
         self._state_callbacks.append(cb)
@@ -92,8 +93,8 @@ class AutomationController:
                 if self.state == ControllerState.RUNNING:
                     for rule in self._engine.get_due_rules():
                         self._sender.send(rule.key)
-            except Exception:
-                pass
+            except Exception as e:
+                self._last_error = str(e)
             time.sleep(0.2)
 
     def start(self) -> None:
