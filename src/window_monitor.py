@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import threading
-import time
 from collections.abc import Callable
 from enum import Enum, auto
 
@@ -21,10 +20,15 @@ class WindowMonitor:
     ) -> None:
         self.target_window = target_window
         self.poll_interval = poll_interval
-        self.running = False
         self._state: WindowState | None = None
         self._thread: threading.Thread | None = None
         self._on_change: Callable[[WindowState], None] | None = None
+        self._stop_event = threading.Event()
+        self._stop_event.set()
+
+    @property
+    def running(self) -> bool:
+        return not self._stop_event.is_set()
 
     def set_callback(self, callback: Callable[[WindowState], None]) -> None:
         self._on_change = callback
@@ -46,16 +50,16 @@ class WindowMonitor:
                 self._on_change(new_state)
 
     def _run_loop(self) -> None:
-        while self.running:
+        while not self._stop_event.is_set():
             self._poll()
-            time.sleep(self.poll_interval)
+            self._stop_event.wait(self.poll_interval)
 
     def start(self) -> None:
-        self.running = True
+        self._stop_event.clear()
         self._thread = threading.Thread(target=self._run_loop, daemon=True)
         self._thread.start()
 
     def stop(self) -> None:
-        self.running = False
+        self._stop_event.set()
         if self._thread and self._thread.is_alive():
             self._thread.join(timeout=2.0)
