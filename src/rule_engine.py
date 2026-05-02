@@ -9,7 +9,7 @@ class RuleTimer:
         self.rule = rule
         self._last_fire: float = time.monotonic()
 
-    def should_fire(self) -> bool:
+    def try_fire(self) -> bool:
         elapsed = time.monotonic() - self._last_fire
         if elapsed >= self.rule.interval:
             self._last_fire = time.monotonic()
@@ -42,7 +42,7 @@ class RuleEngine:
     def get_due_rules(self) -> list[Rule]:
         due: list[Rule] = []
         for rt in self._timers.values():
-            if rt.should_fire():
+            if rt.try_fire():
                 due.append(rt.rule)
         return due
 
@@ -54,6 +54,9 @@ class RuleEngine:
         for rule in rules:
             if rule.id not in self._timers:
                 self._timers[rule.id] = RuleTimer(rule)
+            else:
+                self._timers[rule.id].rule = rule
+                self._timers[rule.id].reset()
 
     def clear(self) -> None:
         self._timers.clear()
