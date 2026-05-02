@@ -87,10 +87,13 @@ class AutomationController:
 
     def _automation_loop(self) -> None:
         while self._running:
-            self._process_queue()
-            if self.state == ControllerState.RUNNING:
-                for rule in self._engine.get_due_rules():
-                    self._sender.send(rule.key)
+            try:
+                self._process_queue()
+                if self.state == ControllerState.RUNNING:
+                    for rule in self._engine.get_due_rules():
+                        self._sender.send(rule.key)
+            except Exception:
+                pass
             time.sleep(0.2)
 
     def start(self) -> None:
